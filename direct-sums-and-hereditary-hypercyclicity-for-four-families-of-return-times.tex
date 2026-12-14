@@ -1,0 +1,982 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\ifdefined\cref\else
+  \def\kindthm{Theorem}
+  \def\kindprop{Proposition}
+  \def\kindlem{Lemma}
+  \def\refkind#1:#2\relax{\csname kind#1\endcsname}
+  \newcommand{\cref}[1]{\hyperref[#1]{\refkind#1\relax~\ref*{#1}}}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Direct sums and hereditary hypercyclicity for four families of return times}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Question~9.15 of Bayart, Grivaux, Matheron and Menet asks whether direct
+sums characterize hereditary $\mathcal F$-hypercyclicity. For the family of
+infinite sets a negative answer follows from a mildly mixing operator of Li,
+Liao and Ruan that is not mixing. We answer the question for the density
+families. The answer is negative for positive lower density and
+positive upper Banach density, even for invertible weighted shifts.
+It is affirmative for positive upper natural density. The lower and
+upper density results extend to all positive nonincreasing weights
+with divergent sum, including logarithmic density. In the upper case
+one can test using shifts on $c_0(\mathbb Z)$ with weights in $[1/2,2]$,
+and the minimum cardinality of a testing family is $2^{\aleph_0}$.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 47A16, Secondary 37B20, 47B37.
+
+\noindent\textit{Keywords.} Hypercyclicity, direct sums, weighted shifts, return times, weighted density.
+
+\section{Introduction}
+Let $T$ be a continuous linear operator. Suppose that $S\oplus T$ has a dense orbit
+whenever $S$ has one. Must $T$ be topologically mixing? More generally, one can
+prescribe a family $\mathcal F$ of sets of return times and ask whether a direct sum
+with every $\mathcal F$-hypercyclic operator forces hereditary
+$\mathcal F$-hypercyclicity. This is Question~9.15 of Bayart, Grivaux, Matheron
+and Menet~\cite{BGMM} (numbered as in the arXiv version). For the family of infinite sets the answer is negative
+by an operator of Li, Liao and Ruan~\cite{LLR}, discussed below. We determine
+the answer for three density families and give a second example for infinite
+sets.
+
+For background on linear dynamics see Bayart and Matheron~\cite{BMbook}.
+B\`es and Peris~\cite{BP} study hereditarily hypercyclic operators.
+The author's paper~\cite{ShUD} addresses other questions of~\cite{BGMM}
+on upper density along a prescribed set, ergodic measures and mixing.
+
+For $\mathcal F$ the family of infinite sets the hypothesis of
+Question~9.15 asks that $S\oplus T$ be hypercyclic for every hypercyclic $S$.
+The topological analogue is mild mixing, studied by Huang and Ye~\cite{HY}
+and surveyed by Glasner and Weiss~\cite[arXiv version, Definition~4.10
+and Theorem~4.11]{GW}. In the formulation for compact systems
+of~\cite[Definition~2.14]{LLR}, the product with every transitive compact
+system must be transitive. In the measure-theoretic setting mild mixing is
+strictly weaker than strong mixing~\cite[arXiv version, Section~4]{GW}.
+Cao and Shao~\cite{CS} study topological mild mixing of all orders along
+polynomials.
+
+Li, Liao and Ruan~\cite[Definitions~3.1 and~3.13]{LLR} call two operators
+weakly disjoint if their direct sum is hypercyclic, and an operator mildly
+mixing if it is weakly disjoint from every hypercyclic operator.
+They show that a mildly mixing operator need not be mixing
+\cite[Proposition~3.17]{LLR}, using a weighted shift of B\`es, Menet,
+Peris and Puig~\cite[Proposition~5.5]{BMPP}. Since heredity for infinite
+sets is topological mixing~\cite[Section~9.1]{BGMM}, this answers
+Question~9.15 negatively for that family.
+
+Cardeccia~\cite[Theorem~5.3]{Ca} characterizes the operators weakly
+disjoint from every weakly mixing operator. For a full family $\mathcal F$,
+Li, Liao and Ruan~\cite[Theorem~4.3, parts (2) and (3)]{LLR} show that
+weak disjointness from all $\mathcal F$-mixing operators can be tested
+on invertible $\mathcal F$-mixing bilateral weighted backward shifts.
+These tests concern hypercyclicity of the sum. The density cases of
+Question~9.15 require a vector of the sum whose returns to each open set
+have positive density of the specified kind.
+
+Bayart, Grivaux, Matheron and Menet~\cite[Definition~1.2 and Observation~1.3]{BGMM}
+showed that heredity suffices for the direct sum property. One prescribes the return
+sets of a vector of $S$ and uses heredity to find the second coordinate. Reversing
+this argument would require realizing arbitrary prescribed sets as return sets.
+We instead study how much of a prescribed set a return set must detect. For upper
+density we construct a weighted shift that detects a translate of the set, and we
+remove the translation by averaging correlations over hitting times. For lower
+density we construct a set on which every positive lower density subset has a
+forbidden difference, while returns of a frequently hypercyclic vector can be
+selected to avoid all these differences.
+
+\subsection{Definitions and results}
+We work with separable Fr\'echet spaces over the real or complex field and
+continuous linear operators. In a direct sum the two spaces may differ and the
+field is the same. Write $\mathbb N=\{1,2,\ldots\}$,
+$\mathbb N_0=\mathbb N\cup\{0\}$ and
+\[
+   N_T(x,V)=\{n\in\mathbb N_0:T^n x\in V\}.
+\]
+All sets called open in a hitting or return condition are nonempty.
+A Furstenberg family $\mathcal F$ is a nonempty upward closed collection of
+subsets of $\mathbb N_0$ excluding the empty set. An
+$\mathcal F$-hypercyclic vector $x$ for $T$ satisfies
+$N_T(x,V)\in\mathcal F$ for every open $V$. An operator admitting such a
+vector is $\mathcal F$-hypercyclic. It is \emph{hereditarily
+$\mathcal F$-hypercyclic} if for every countable list of sets
+$A_i\in\mathcal F$ and opens $V_i$ there exists $x$ with
+\begin{equation}\label{eq:her}
+    A_i\cap N_T(x,V_i)\in\mathcal F \qquad\text{for every }i.
+\end{equation}
+We say $T$ has the \emph{direct sum property} for $\mathcal F$ if
+\begin{equation}\label{eq:sum}
+   S\oplus T\text{ is }\mathcal F\text{-hypercyclic for every }
+   \mathcal F\text{-hypercyclic }S.
+\end{equation}
+Indeed, if $T$ is hereditary and $y$ is an $\mathcal F$-hypercyclic vector
+of $S$, take a countable base of rectangles $U_i\times V_i$ and set
+$A_i=N_S(y,U_i)$. Then \eqref{eq:her} makes $(y,x)$ an
+$\mathcal F$-hypercyclic vector of the sum, by upward closure.
+
+Intervals of times consist of integers. For $E\subset\mathbb N_0$ define
+\[
+ \underline d(E)=\liminf_{N\to\infty}\frac{|E\cap[0,N)|}{N},
+ \quad
+ \overline d(E)=\limsup_{N\to\infty}\frac{|E\cap[0,N)|}{N},
+ \quad
+ d^*(E)=\lim_{L\to\infty}\sup_{b\ge0}\frac{|E\cap[b,b+L)|}{L}.
+\]
+For the last limit, partitioning long intervals into intervals of any fixed
+length and a shorter remainder bounds the limsup by the supremal proportion
+for that fixed length. Positive $\underline d$, $\overline d$ and $d^*$
+give frequent, upper frequent and reiterative hypercyclicity, respectively;
+see Bayart and Grivaux~\cite{BG06}, Bonilla and Grosse-Erdmann~\cite{BoGE},
+and B\`es, Menet, Peris and Puig~\cite{BMPP16} for these notions.
+The family of infinite sets gives ordinary hypercyclicity, the existence of a
+dense orbit. Indeed every tail of a dense orbit is dense, since finite sets
+have empty interior in a nonzero space here. The zero space is immediate.
+
+\begin{theorem}\label{thm:main}
+The answer to whether \eqref{eq:sum} forces hereditary
+$\mathcal F$-hypercyclicity is given by the following table.
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Condition on $E$ for membership in $\mathcal F$ & Answer\\
+\hline
+$E$ infinite & No\\
+$\underline d(E)>0$ & No\\
+$d^*(E)>0$ & No\\
+$\overline d(E)>0$ & Yes\\
+\hline
+\end{tabular}
+\end{center}
+The counterexamples can be chosen to be invertible bilateral weighted shifts
+on $\ell^2(\mathbb Z)$ in the first row and on $c_0(\mathbb Z)$ in the next
+two rows. In the first two rows every $\mathcal F$-hypercyclic vector of $S$
+can be completed to one of the sum. In the last row the vectors satisfying
+\eqref{eq:her} contain a dense $G_\delta$ for each list.
+\end{theorem}
+
+We give the two natural density arguments in a form that also covers
+logarithmic density. Let $a=(a_n)_{n\ge0}$ satisfy
+\begin{equation}\label{eq:weights}
+  1=a_0\ge a_1\ge\cdots>0,\qquad W(N)=\sum_{0\le n<N}a_n\longrightarrow\infty.
+\end{equation}
+Put $\mu(E)=\sum_{n\in E\cap\mathbb N_0}a_n$ for $E\subset\mathbb Z$ and
+\[
+  d_{a,N}(E)=\frac{\mu(E\cap[0,N))}{W(N)},\qquad
+  \underline d_a(E)=\liminf_{N\to\infty}d_{a,N}(E),\qquad
+  \overline d_a(E)=\limsup_{N\to\infty}d_{a,N}(E).
+\]
+Taking $a_n=1$ gives natural density and $a_n=1/(n+1)$ gives logarithmic
+density, in their lower and upper forms. For weighted densities in linear
+dynamics see Ernst, Esser and Menet~\cite{EEM}.
+
+\begin{theorem}\label{thm:weights}
+For every $a$ satisfying \eqref{eq:weights}, the second and fourth rows of
+\cref{thm:main} hold with $\underline d_a$ and $\overline d_a$ in place of
+$\underline d$ and $\overline d$, including the conclusions about vectors.
+In the upper case it suffices to test \eqref{eq:sum} with invertible bilateral
+weighted shifts on $c_0(\mathbb Z)$ whose weights lie in $[1/2,2]$ and
+which are conjugate to their inverses by coordinate reflection.
+The lower density counterexample for any one $a$ is hereditarily
+hypercyclic for the family $\{E:\overline d_b(E)>0\}$ for every $b$
+satisfying \eqref{eq:weights}.
+\end{theorem}
+
+Inversion for frequently and upper frequently hypercyclic operators is
+studied by Menet~\cite{MenetF,MenetU}. In the examples here the symmetry
+under inversion allows the same estimate to control the effects of both
+earlier and later visits. We also give unilateral versions of all the shifts.
+
+\section{Elementary estimates}
+
+We record two facts about \eqref{eq:weights}. First, for a bounded function
+$f$ on $\mathbb Z$ and $t\in\mathbb Z$,
+\begin{equation}\label{eq:translation}
+ \left|\sum_{0\le n<N}a_n\big(f(n-t)-f(n)\big)\right|
+ \le 2|t|\|f\|_\infty .
+\end{equation}
+In fact the weights truncated to $[0,N)$ and extended by zero have total
+variation $2$. A unit translation thus costs at most $2\|f\|_\infty$,
+and iteration gives the bound. Second, the sequence of truncated weights
+is a nonnegative combination of indicators of $[0,j)$, $1\le j\le N$.
+The coefficients are $a_{j-1}-a_j$ for $j<N$ and $a_{N-1}$ for $j=N$.
+Thus any bound on the unweighted proportion of a set in \emph{every}
+prefix holds also for $d_{a,N}$ for every $N$. Also
+$\underline d_a(E)\ge\underline d(E)$, since a lower bound valid on all
+sufficiently long prefixes loses at most a fixed mass on shorter prefixes,
+which is negligible compared to $W(N)$.
+
+For shifts let $I$ denote either $\mathbb Z$ or $\mathbb N_0$, and use
+$c_0(I)$ with the supremum norm or $\ell^2(I)$ with its usual norm.
+Write $e_j$ for the coordinate vectors. Take a nonnegative $1$-Lipschitz
+function $g$ on $\mathbb N_0$ with $g(0)=0$, and set
+\begin{equation}\label{eq:shift}
+ P_j=2^{g(|j|)}\quad(j\in\mathbb Z),\qquad
+ (Tx)_j=\frac{P_{j+1}}{P_j}x_{j+1}\quad(j\in I).
+\end{equation}
+The weights lie in $[1/2,2]$, and
+$(T^n x)_j=P_{n+j}x_{n+j}/P_j$ for $n\ge0$ by cancellation. In the bilateral
+case the shift is invertible. Reflection $Jx=(x_{-j})_{j\in\mathbb Z}$
+satisfies $(JTJx)_j=P_{j-1}x_{j-1}/P_j=(T^{-1}x)_j$.
+
+For a finitely supported vector $v$ extend its coordinates by zero outside
+$I$. For every $m\in\mathbb Z$ let
+\[
+ (F_m v)_j=\frac{P_{j-m}v_{j-m}}{P_j}\quad(j\in I),\qquad
+ M(v)=\big\|(2^{|j|}P_j v_j)_{j\in I}\big\|.
+\]
+In particular $F_0v=v$. For $t\ge0$ we have
+\begin{equation}\label{eq:copy}
+   T^t F_m v=F_{m-t}v,\qquad
+   \|F_m v\|\le 2^{-g(|m|)} M(v).
+\end{equation}
+The first identity follows coordinate by coordinate. The second follows from
+$g(|m+j|)\ge g(|m|)-|j|$. If $v$ is supported in $[-b,b]$, the copy
+$F_m v$ is supported in $[m-b,m+b]\cap I$. For a family of copies whose
+support intervals are disjoint, shifting all intervals by the same integer
+keeps them disjoint. On $c_0(I)$ a sum of such copies has norm bounded by
+the supremum of the individual bounds whenever the sum converges.
+
+We use the following elementary form of the Baire category argument. An
+operator $R$ is transitive if for all open $U,V$ the hitting set
+\[
+   H_R(U,V)=\{n\ge0: U\cap R^{-n}V\ne\varnothing\}
+\]
+is nonempty. Two visits in order give transitivity from a dense orbit.
+Conversely, for a transitive operator the sets
+$\bigcup_{n\ge0}R^{-n}V$ are open dense. Intersecting over a countable base
+gives a dense $G_\delta$ of vectors with dense orbit.
+
+\section{Infinite sets}
+
+Li, Liao and Ruan~\cite[Proposition~3.17 and Corollary~4.17(2)]{LLR}
+give mildly mixing operators that are not mixing, including an invertible
+example. For a related nonmixing shift see also their proof
+of~\cite[Proposition~4.15(5)]{LLR}. The construction below on $\ell^2(I)$
+gives a dense $G_\delta$ of companions for each prescribed hypercyclic
+vector of the other summand.
+
+\begin{proposition}\label{prop:inf}
+There is a shift $T$ on $\ell^2(I)$ which fails heredity for infinite sets
+and is not topologically mixing, yet for every hypercyclic vector $y$ of
+every $S$ the set of $x$ with $(y,x)$ hypercyclic for $S\oplus T$ contains
+a dense $G_\delta$.
+\end{proposition}
+
+\begin{proof}
+Let $D=\{0\}\cup\{2^j:j\ge1\}$ and take $g(n)=\operatorname{dist}(n,D)$,
+the ordinary distance to $D$. For $n\in D$ we have $(T^n x)_0=x_n$,
+which tends to zero along $D$ for every $x$. Thus only finitely many such
+times can visit $\{z:|z_0-1|<1/2\}$. Moreover no $n\in D$ takes any
+point of the ball of radius $1/2$ about zero to that open set. Hence this
+hitting set is not cofinite, which excludes mixing.
+
+Fix opens $U,V$ in $\ell^2(I)$ and finite vectors $u\in U$, $v\in V$.
+By \eqref{eq:copy} there is an integer $R>0$ such that whenever $g(n)>R$,
+\[
+ u+F_n v\in U,\qquad T^n(u+F_n v)=F_{-n}u+v\in V.
+\]
+Given an open $W$ in the space of $S$, take two visits of $y$ to $W$ with
+difference $d>2R$. Then $W\cap S^{-d}W$ is open and nonempty, so there
+are arbitrarily large $c$ with both $c,c+d$ in $N_S(y,W)$. For all large
+such $c$ at least one of these times is at distance greater than $R$ from $D$.
+A common center within $R$ is excluded by $d>2R$, and two distinct centers
+would have distance at most $d+2R$, whereas successive gaps in $D$ tend
+to infinity. It follows that $\bigcup_{n\in N_S(y,W)}T^{-n}V$ meets $U$.
+This union is open dense. Intersect over countable bases for $W,V$ and
+apply the Baire category theorem.
+\end{proof}
+
+\section{Positive lower density}
+
+We first isolate a constraint on return sets of a dense orbit. We will
+exploit it when selecting times for the direct sum.
+
+\begin{lemma}\label{lem:residue}
+Let $d$ be either $\underline d_a$ or $\overline d_a$, with $a$ as in
+\eqref{eq:weights}. If $d(N_S(y,U))>0$ for all opens $U$, then
+\[
+   d\big(N_S(y,U)\cap L\mathbb N\big)>0
+   \quad\text{for every open } U\text{ and every }L\in\mathbb N .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $L$. For two dense-orbit vectors $u,v$ of $S$ let $C(u,v)$ consist of
+the residues modulo $L$ for which there is a sequence of times tending to
+infinity, all in that residue, with $S^n u\to v$ along the sequence.
+This set is nonempty by dense tails and passage to a subsequence.
+For a third such vector $w$,
+\[
+ C(u,v)+C(v,w)\subset C(u,w).
+\]
+Indeed choose $m_j\to\infty$ in the second residue with $S^{m_j}v\to w$.
+For fixed $j$ choose $n_j\ge j$ in the first residue so that
+$S^{m_j}S^{n_j}u$ is within $1/j$ of $S^{m_j}v$ in a compatible metric.
+This uses continuity of the fixed iterate $S^{m_j}$. The times $n_j+m_j$
+give the inclusion.
+
+Thus $H=C(y,y)$ is a nonempty additive subsemigroup of a finite group,
+hence a subgroup. We have $C(y,v)+H\subset C(y,v)$, and adding any element
+of $C(v,y)$ takes $C(y,v)$ into $H$. Consequently $C(y,v)$ is a single
+coset of $H$. For each residue, membership in $C(y,v)$ is a relatively
+closed condition on $v$ among dense-orbit vectors, by intersecting the
+closures of the corresponding orbit tails. The finitely many cosets
+therefore give a relatively open and closed partition.
+
+For $0\le t\le1$, $(1-t)\mathrm{Id}+tS$ has dense range. Otherwise $t>0$
+and Hahn--Banach gives a nonzero continuous linear functional $\varphi$
+with $\varphi\circ S=-(1-t)\varphi/t$. It would map the dense orbit of
+$y$ to a geometric progression dense in the scalar field, impossible by
+considering absolute values. Commutation with $S$ now shows that the path
+$(1-t)y+tSy$ consists of dense-orbit vectors. Hence $C(y,Sy)=H$.
+Advancing a sequence realizing $0\in H$ by one step gives $1\in C(y,Sy)$,
+so $H$ is the full group.
+
+Take $v$ to be an iterate of $y$ in $U$. Since $C(y,v)$ is the full group,
+there are times $t_r$ in every residue $r$ with $S^{t_r}y\in U$.
+The open set $U'=\bigcap_r S^{-t_r}U$ contains $y$.
+For each $n\in N_S(y,U')$, the time $n+t_{-n\bmod L}$ is a multiple of
+$L$ visiting $U$. Thus, up to time zero, $N_S(y,U')$ is covered by $L$
+fixed translates of $N_S(y,U)\cap L\mathbb N$. By \eqref{eq:translation}
+its weighted proportion at each $N$ is at most $L$ times that of the
+latter set plus a term tending to zero. This proves the assertion for
+both limits.
+\end{proof}
+
+\subsection{A prescribed set forcing a difference}
+
+Fix $a$ satisfying \eqref{eq:weights}. For $k\ge1$ put
+\begin{equation}\label{eq:residues}
+ Q_k=4^k,\qquad r_k=(Q_k-1)/3.
+\end{equation}
+In particular $r_l\equiv r_k\pmod{Q_k}$ for all $l\ge k$.
+We construct integers $H_0<H_1<\cdots$ and a set $A$. Begin with
+$H_0=16$ and include $[0,H_0]$ in $A$. Maintain $H_{k-1}\ge Q_k^2$.
+
+In $(H_{k-1},H_k]$ use two successive lists, each containing every subset
+of exactly $Q_k/2$ elements of $\mathbb Z/Q_k\mathbb Z$ once. For each
+entry $B$ append an interval $(u,v]$ beginning at the current endpoint $u$.
+Choose $v-u$ a positive multiple of $Q_k$ and require
+\begin{equation}\label{eq:dom}
+ W(v+1)\ge (k+1) W(u+1).
+\end{equation}
+Include in $A$ precisely the integers of this interval with residues in $B$.
+Between the two lists insert a full interval of length $H_{k-1}+1$ and
+include all of it in $A$. Choose the final endpoint $H_k$ at least
+$Q_{k+1}^2$. All choices are possible by divergence of $W$.
+
+Define
+\begin{equation}\label{eq:D}
+ D=\{0\}\cup\bigcup_{k\ge1}
+ \{n\in(H_{k-1},H_k]: n\equiv r_k\pmod{Q_k}\}.
+\end{equation}
+
+\begin{lemma}\label{lem:difference}
+We have $\underline d_a(A)\ge1/2$. Every $E\subset A$ with
+$\underline d_a(E)>0$ contains two points whose positive difference lies in $D$.
+\end{lemma}
+
+\begin{proof}
+Every completed interval contributes at least half its length to $A$.
+Within an unfinished interval of stage $k$, counting complete periods
+leaves a deficit of at most $Q_k$ relative to half the length.
+Since $H_{k-1}\ge Q_k^2$, we get $\underline d(A)\ge1/2$, and hence the
+weighted bound.
+
+If $E$ misses a listed interval $(u,v]$, its weighted proportion at
+$v+1$ is at most $1/(k+1)$ by \eqref{eq:dom}. Positive lower density
+therefore forces $E$ to meet every listed interval of every sufficiently
+late stage. In each of its two lists the residues occupied by $E$ meet
+every half-size subset, so they number strictly more than $Q_k/2$.
+Translating the residues of the first list by $r_k$ gives a set intersecting
+the residues of the second. The corresponding difference, taken in time
+order, exceeds $H_{k-1}$ because of the intervening interval and is at most
+$H_k$. Its residue places it in $D$.
+\end{proof}
+
+\subsection{Selecting the visits for a direct sum}
+
+Use \eqref{eq:shift} on $c_0(I)$ with $g(n)=\operatorname{dist}(n,D)$ for
+$D$ in \eqref{eq:D}. Two visits to the ball $\|z-e_0\|_\infty<1/3$ cannot
+be separated by $d\in D\cap\mathbb N$. Coordinate $d$ of the earlier
+point has modulus less than $1/3$ and becomes coordinate zero of the later
+point since $P_d=1$. By \cref{lem:difference}, the single requirement given
+by $A$ and this ball precludes heredity for positive $\underline d_a$.
+
+\begin{proposition}\label{prop:lower}
+For this same $T$, let $b$ be any sequence satisfying \eqref{eq:weights}
+and let $d$ be either $\underline d_b$ or $\overline d_b$. For every $S$
+and $y$ with $d(N_S(y,U))>0$ for every open $U$, there is $x$ such that
+$(y,x)$ has positive $d$ returns to every open set under $S\oplus T$.
+\end{proposition}
+
+\begin{proof}
+Enumerate a countable base of rectangles $U_i\times V_i$, $i\ge1$.
+Choose finite $v_i\in V_i$ supported in $[-s_i,s_i]$ with $s_i\ge0$ and
+$\varepsilon_i>0$ such that the closed ball of radius $\varepsilon_i$
+about $v_i$ lies in $V_i$. Choose strictly increasing integers $K_i$ with
+\begin{equation}\label{eq:K}
+ K_i>2\max_{l\le i}s_l,\qquad
+ 2^{-K_i}\max_{l\le i} M(v_l)
+       <\min(1/i,\varepsilon_1,\ldots,\varepsilon_i).
+\end{equation}
+
+At step $i$, with $\delta_l>0$ already determined for $l<i$, let
+\[
+  \eta_i=2^{-i-2}\min\big(\{1\}\cup\{\delta_l:l<i\}\big).
+\]
+Choose indices $k_i$ successively, strictly increasing. Write $q_i=Q_{k_i}$
+and take $q_i\ge32(K_i+1)$. Let $B_i$ consist of the nonnegative integers
+lying within $K_i$ modulo $q_i$ of either $r_{k_i}$ or $-r_{k_i}$. Thus
+$n\in B_i$ if $n\equiv\pm r_{k_i}+t\pmod{q_i}$ for some integer $|t|\le K_i$.
+Choose $k_i$ so large that the proportion of $B_i$ in every prefix is
+less than $\eta_i/2$. Indeed, its first possible member is at least $q_i/5$
+by \eqref{eq:residues} and the bound on $q_i$, while for $N>q_i/5$
+\[
+  |B_i\cap[0,N)|\le 2(2K_i+1)(N/q_i+1)\le 12(2K_i+1)N/q_i .
+\]
+
+Set $D_i=H_{k_i-1}+K_i$ and choose $L_i>2D_i$ divisible by $q_i$.
+Take it so large that
+\[
+   C_i=\{n\ge0:\operatorname{dist}(n,L_i\mathbb N)\le D_i\}
+\]
+has proportion less than $\eta_i/2$ in every prefix. The centers are
+\emph{positive} multiples of $L_i$. A center contributing to $[0,N)$ is
+less than $2N$, giving the bound $2N(2D_i+1)/L_i$ on the count.
+Now define
+\[
+   G_i=N_S(y,U_i)\cap L_i\mathbb N,\qquad \delta_i=d(G_i)>0,
+\]
+where positivity follows from \cref{lem:residue}. After all choices let
+\[
+   E_i=G_i\setminus\bigcup_{j>i}(B_j\cup C_j).
+\]
+The proportion lost in any prefix, also with weights $b$, is at most
+$\sum_{j>i}\eta_j<\delta_i/2$. This uniform estimate gives $d(E_i)>0$
+for either choice of $d$.
+
+For $n>D_j$, the inequality $g(n)\le K_j$ would place a point of $D$
+within $K_j$ of $n$ beyond $H_{k_j-1}$. All such points are congruent
+to $r_{k_j}$ modulo $q_j$, so $n\in B_j$. For $n\in E_i$ we have
+$n\ge L_i>D_i$ and $n\notin B_i$ since $q_i$ divides $n$.
+Also $n\notin B_j$ for every $j>i$. It follows that
+\begin{equation}\label{eq:positions}
+   g(n)>K_i\quad(n\in E_i),\qquad
+   \lim_{\substack{n\to\infty\\n\in E_i}}g(n)=\infty
+   \quad\text{for each fixed }i.
+\end{equation}
+For the limit, fix $j>i$ first and use $n>D_j$.
+
+Take distinct pairs $(i,n),(j,m)$ with $n\in E_i$, $m\in E_j$, $i\le j$.
+Their distance $l=|n-m|$ exceeds $D_j$. For $i<j$ this follows from
+$n\notin C_j$ and $m\in L_j\mathbb N$, and for $i=j$ from the spacing $L_j$.
+If $g(l)\le K_j$ then $l$ is within $K_j$ of $r_{k_j}$ modulo $q_j$.
+Since $q_j$ divides $m$, either sign of $n-m$ forces $n\in B_j$, which
+was excluded in both cases. Hence
+\begin{equation}\label{eq:gaps}
+    g(|n-m|)>K_{\max(i,j)}
+\end{equation}
+for all distinct pairs.
+
+Place the copies $F_n v_i$ for $n\in E_i$ in a single vector $x$, zero
+elsewhere. Their support intervals are disjoint by $l>D_j\ge K_j$
+and \eqref{eq:K}. By \eqref{eq:copy}, \eqref{eq:K} and \eqref{eq:positions},
+the norms are less than $1/i$ and tend to zero along each fixed $E_i$.
+Thus only finitely many copies exceed any given positive norm threshold.
+The sum converges in $c_0(I)$. At time $n\in E_i$ its own copy gives $v_i$.
+Every other copy, say at $m\in E_j$, gives $F_{m-n}v_j$ of norm less than
+$\varepsilon_i$ by \eqref{eq:copy}, \eqref{eq:K} and \eqref{eq:gaps}.
+These copies still have disjoint supports, so the total error has norm at
+most $\varepsilon_i$. All times of $E_i$ are therefore joint visits to
+$U_i\times V_i$, as required.
+\end{proof}
+
+\section{Periodic peaks and upper Banach density}
+
+For $p\ge1$ set $q_p=2^{p+6}$, using new moduli in the rest of the paper.
+Put
+\begin{equation}\label{eq:periodic}
+ h_p(n)=\max\{0,p-\operatorname{dist}(n,q_p\mathbb N)\},
+ \qquad h(n)=\max_{p\ge1} h_p(n).
+\end{equation}
+At any fixed $n$ only finitely many terms can be nonzero. The function $h$
+is $1$-Lipschitz with $h(0)=0$. In $[0,N)$ a contributing positive multiple
+of $q_p$ is less than $2N$ since $p<q_p/2$. Each contributes at most $2p+1$
+integers to the support of $h_p$. Therefore, for every $a$ as in
+\eqref{eq:weights}, the prefix estimate gives
+\begin{equation}\label{eq:tail}
+  d_{a,N}(\{h\ge K\})\le\sum_{p\ge K}\frac{2(2p+1)}{q_p}
+  \quad (N,K\ge1).
+\end{equation}
+The sum is $10/64$ for $K=1$ and tends to zero as $K\to\infty$.
+
+Consider any shift \eqref{eq:shift} on $c_0(I)$ with $g\ge h$.
+If $v$ is supported in $[-s,s]$, $q_p>2s$ and $F$ is a finite set of
+nonnegative times in a single residue modulo $q_p$, then
+\begin{equation}\label{eq:pattern}
+ \left\|T^n\sum_{m\in F} F_m v-v\right\|_\infty
+ \le 2^{-p}M(v)\qquad(n\in F).
+\end{equation}
+Indeed every nonzero absolute difference between these times is a positive
+multiple of $q_p$, where $g$ is at least $p$. Apply \eqref{eq:copy} and
+disjointness of the shifted support intervals. Throughout, $M$ is computed
+with the products of the shift being used.
+
+\begin{proposition}\label{prop:banach}
+On $c_0(I)$ the shift $T$ with $g=h$ fails heredity for positive upper
+Banach density. For every hypercyclic $S$, $S\oplus T$ is transitive.
+For every reiteratively hypercyclic $S$, every hypercyclic vector of the sum
+is reiteratively hypercyclic.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:tail} with constant weights, $\{h=0\}$ has positive lower
+density and hence positive upper Banach density. Along this set
+$(T^n x)_0=x_n\to0$ for every $x$, so the target $|z_0-1|<1/2$ excludes
+heredity.
+
+For transitivity take open rectangles $U_1\times U_2,V_1\times V_2$.
+Choose $k\ge0$ such that $U'=U_1\cap S^{-k}V_1$ is nonempty, and finite
+$u\in U_2$, $v\in V_2$. At times $n=bq_p+k$ with $b\ge1$ we have
+$h(n)\ge p-k$. Choose $p$ so large that \eqref{eq:copy} gives
+$u+F_n v\in U_2$ and $F_{-n}u+v\in V_2$ at all these times.
+Two visits of a dense $S$-orbit to $U'$ have difference a positive
+multiple $bq_p$, by the pigeonhole principle. From the earlier point the
+time $bq_p+k$ reaches $V_1$. This gives the desired joint transition.
+
+Let $y$ now be a reiteratively hypercyclic vector of $S$. Fix the target
+$V_1\times V_2$ and choose a finite $v\in V_2$ supported in $[-s,s]$.
+Take $p$ with $q_p>2s$ and the closed ball of radius $2^{-p}M(v)$ about
+$v$ inside $V_2$. For some $\delta>0$ there are arbitrarily large $L$
+with an interval of length $L$ containing at least $\delta L$ visits of
+$y$ to $V_1$. Keep a most populous residue class modulo $q_p$, containing
+at least $\delta L/q_p$ visits, and subtract its first time $b$ from all
+kept times to form $F\subset[0,L)$. By \eqref{eq:pattern} the point
+\[
+    \left(S^b y,\ \sum_{m\in F}F_m v\right)
+\]
+visits the rectangle throughout $F$. A neighborhood of the point has these
+same finite hits. Every dense orbit of the sum enters this neighborhood,
+so has at least $\delta L/q_p$ hits in an interval of length $L$.
+This gives the asserted upper Banach density. Existence of a dense orbit
+follows from transitivity.
+\end{proof}
+
+\section{Positive upper density}
+
+Fix $a$ as in \eqref{eq:weights} for the rest of the paper and put
+$\mathcal F_a^+=\{E\subset\mathbb N_0:\overline d_a(E)>0\}$.
+We use the following consequence of \eqref{eq:pattern} twice.
+
+\begin{lemma}\label{lem:high}
+Let $T$ be a shift \eqref{eq:shift} on $c_0(I)$ with $g\ge h$.
+Suppose $A\subset\mathbb N_0$ satisfies
+\begin{equation}\label{eq:high}
+    \inf_{K\ge1}\overline d_a\big(A\cap\{g\ge K\}\big)>0.
+\end{equation}
+For every open $V$ the vectors $x$ with
+$\overline d_a(A\cap N_T(x,V))>0$ contain a dense $G_\delta$.
+\end{lemma}
+
+\begin{proof}
+Choose $\delta>0$ strictly below the infimum. Take $v\in V$ supported in
+$[-s,s]$ and $\varepsilon>0$ with the closed $\varepsilon$-ball about $v$
+in $V$. Fix $p$ with $q_p>2s$ and $2^{-p}M(v)<\varepsilon/2$.
+For any open $O$ choose a finite $u\in O$, then $K$ with
+$2^{-K}M(u)<\varepsilon/2$ and the closed ball of radius $2^{-K}M(v)$
+about $u$ in $O$.
+
+For arbitrarily large $N$ the set $A\cap\{g\ge K\}\cap[0,N)$ has mass at
+least $\delta W(N)$. Let $F$ be a residue class within this set of largest
+mass modulo $q_p$, so $\mu(F)\ge\delta W(N)/q_p$. The vector
+$x=u+\sum_{m\in F}F_m v$ is in $O$ by \eqref{eq:copy} and disjointness.
+At each $n\in F$, \eqref{eq:pattern} bounds the error from the copies,
+and $\|T^n u\|\le2^{-K}M(u)$. Thus $T^n x\in V$ throughout $F$.
+
+For every $L\ge1$ it follows that
+\[
+ \bigcup_{N\ge L}\{x:d_{a,N}(A\cap N_T(x,V))>\delta/(2q_p)\}
+\]
+is dense. It is open since a strict inequality here is witnessed by a
+finite list of hits to an open set. Intersecting over $L$ proves the lemma
+by Baire's theorem.
+\end{proof}
+
+\subsection{A test for one prescribed set}
+
+\begin{lemma}\label{lem:test}
+For each $A\in\mathcal F_a^+$ there exist an $\mathcal F_a^+$-hypercyclic
+shift $R_A$ of the form \eqref{eq:shift} on $c_0(I)$ and an open $V_0$
+such that for every $y$ and every $B\subset N_{R_A}(y,V_0)$ with
+$\overline d_a(B)>0$, there is an $s\in\mathbb Z$ satisfying
+\[
+     \overline d_a\big(B\cap(A+s)\big)>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $0<\alpha<\overline d_a(A)/4$ and strictly increasing $N_i$ with
+$d_{a,N_i}(A)\ge3\alpha$. Let $M_i$ be least with
+$W(M_i)\ge\alpha W(N_i)$, and let $A_i=A\cap[M_i,N_i)$.
+Since $W(M_i)<\alpha W(N_i)+1$, we may discard a finite initial part to
+obtain $\mu(A_i)\ge\alpha W(N_i)$ for all $i$.
+
+For $j\ge0$ set
+\[
+    D_{i,j}=A_i+[-j,j],\qquad u_{i,j}=\frac{\mu(D_{i,j})}{W(N_i)}.
+\]
+By diagonal selection pass to a subsequence with $u_{i,j}\to u_j$ for
+every fixed $j$. The limits are at most one since
+$W(N_i+j)\le W(N_i)+j$. They increase to a limit $u\le1$ as $j\to\infty$.
+Thin further and reindex so that
+\begin{equation}\label{eq:thin}
+ \max_{0\le j\le i}|u_{i,j}-u_j|\le 1/i,\qquad
+ 2i\le\alpha W(N_i),\qquad
+ \sum_{l<i} W(N_l+l)\le W(N_i)/i .
+\end{equation}
+Each step has only finitely many constraints. In particular
+$u_{i,i}\to u$, $M_i\ge2i$ and
+$W(M_i-i)\ge\alpha W(N_i)-i\ge\alpha W(N_i)/2$.
+
+Let $D'=\bigcup_i D_{i,i}$. For each fixed $K\ge0$ we claim
+\begin{equation}\label{eq:approx}
+ \overline d_a\big(D'\setminus(A+[-K,K])\big)\le
+       \frac{2}{\alpha}(u-u_K).
+\end{equation}
+For large $N$ let $i$ be the last index with
+$\alpha W(N_i)/2\le W(N)$. For $l>i$ we have $W(M_l-l)>W(N)$, so the
+later sets miss the prefix. The earlier ones have total mass at most
+$W(N_i)/i$ by \eqref{eq:thin}. For $i\ge K$ the contribution of $D_{i,i}$
+outside $A+[-K,K]$ is at most $W(N_i)(u_{i,i}-u_{i,K})$ since
+$D_{i,K}\subset A+[-K,K]$. Divide by $W(N)$ and use $i\to\infty$.
+This proves \eqref{eq:approx} for all prefixes in the limit.
+
+Use the height
+\[
+   g(n)=\max\left\{h(n),\ \sup_{i\ge1}
+                   \big(i-\operatorname{dist}(n,A_i)\big)\right\}
+\]
+in \eqref{eq:shift} to define $R_A$. As $M_i\ge2i$, the terms in the
+supremum tend to $-\infty$ for fixed $n$, and $g$ is finite, $1$-Lipschitz
+and zero at zero. We have $g\ge i$ on $A_i$. Thus \eqref{eq:high}
+holds with the full set $\mathbb N_0$ in place of $A$ and lower bound
+$\alpha$ for the infimum. Apply \cref{lem:high} over a countable base
+and use Baire's theorem to get $\mathcal F_a^+$-hypercyclicity.
+
+Take $V_0=\{z:|z_0-1|<1/2\}$. On any unbounded set $B$ of visits of $y$
+to $V_0$ we have $2^{g(n)}|y_n|>1/2$, so $g(n)\to\infty$ along $B$.
+Off $D'$ we have $g=h$. Hence \eqref{eq:tail} gives
+$\overline d_a(B\setminus D')=0$ by letting $K\to\infty$ there.
+If $\overline d_a(B)>0$, \eqref{eq:approx} now gives positive upper
+weighted density of $B\cap(A+[-K,K])$ for some finite $K$.
+Finite subadditivity yields a single translate as claimed.
+\end{proof}
+
+\subsection{Removing the translation}
+
+\begin{lemma}\label{lem:interval}
+If $T$ is $\mathcal F_a^+$-hypercyclic, then every $H_T(O,U)$ contains
+intervals of arbitrary length.
+\end{lemma}
+
+\begin{proof}
+First we show that every such hitting set has bounded gaps. Choose $k$
+with $O\cap T^{-k}U$ nonempty and let $E$ be the visits there of an
+$\mathcal F_a^+$-hypercyclic vector. Put $\delta=\overline d_a(E)>0$.
+Any pairwise disjoint family of nonnegative translates of $E$ has at most
+$1/\delta$ members. Indeed, count any finite subfamily along one sequence
+of prefixes exhibiting $\delta$ and use \eqref{eq:translation}.
+Choose a maximal such disjoint family with finite nonempty index set $F$.
+For every $n\ge\max F$, the set $E+n$ meets some $E+f$ with $f\in F$.
+Thus $n-f$ is a nonnegative difference of two visits to $O\cap T^{-k}U$.
+Starting at the earlier visit gives $n-f+k\in H_T(O,U)$. This proves
+bounded gaps.
+
+If $W_0$ is an open neighborhood of zero and $U'$ is open, then
+$H_T(W_0,U')$ contains arbitrarily long intervals. Take a dense-orbit
+point in $\bigcap_{j=0}^L T^{-j}W_0$, which is possible by taking an
+iterate of a dense-orbit point. At some time $t\ge L$ it reaches $U'$.
+Every $t-j$, $0\le j\le L$, is a hitting time from $W_0$ to $U'$.
+
+For general $O,U$ choose opens $O',U'$ and an open neighborhood $W_0$
+of zero with $O'+W_0\subset O$ and $U'+W_0\subset U$. Fix $L$ and
+choose an open neighborhood $Z$ of zero with $T^j Z\subset W_0$ for
+$0\le j\le L$. In a sufficiently long interval of $H_T(W_0,U')$, bounded
+gaps of $H_T(O',Z)$ give $n\in H_T(O',Z)$ with the whole interval
+$[n,n+L]$ still in $H_T(W_0,U')$. A point of $O'$ reaching $Z$ at time
+$n$ has image in $W_0$ throughout these times. At each time separately
+add a point of $W_0$ mapping into $U'$ at that time. By linearity
+$[n,n+L]\subset H_T(O,U)$.
+\end{proof}
+
+\begin{lemma}\label{lem:corr}
+Let $T$ be $\mathcal F_a^+$-hypercyclic and $x$ a hypercyclic vector for
+$T$. Suppose $C\subset N_T(x,V)\cap(A+s)$ for $A\subset\mathbb N_0$,
+$s\in\mathbb Z$, and $\eta=\overline d_a(C)>0$. Then every open $U$
+contains an iterate $z$ of $x$ with
+\[
+    \overline d_a\big(A\cap N_T(z,V)\big)\ge\eta^2/2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $f$ be the indicator of $C$ on $\mathbb Z$, zero on negative indices,
+and put $Rg(n)=g(n-1)$ for functions on $\mathbb Z$.
+Choose prefix lengths $N_l\to\infty$ with $d_{a,N_l}(C)\to\eta$.
+Pass to a diagonal subsequence such that
+\[
+ \langle u,v\rangle
+   =\lim_{l\to\infty}\frac{1}{W(N_l)}
+             \sum_{0\le n<N_l}a_n u(n)v(n)
+\]
+exists for all pairs from the countable family
+$\{1\}\cup\{R^j f:j\in\mathbb Z\}$. The form on its real span is positive
+semidefinite by averages of squares. Quotient by the null space and complete
+to a real Hilbert space. By \eqref{eq:translation}, simultaneous shifts
+preserve the inner product, so $R$ induces a surjective isometry with
+inverse given by the opposite shift.
+
+Let $p$ be the orthogonal projection of $f$ onto $\operatorname{Fix}(R)$,
+and put $v=f-p$. We have $\|f\|^2=\eta\le1$ and $\|p\|\ge\eta$ by testing
+against the invariant unit vector $1$. The vector $v$ belongs to the
+closure of the range of $\mathrm{Id}-R$, since the orthogonal complement
+of that range is $\operatorname{Fix}(R^{-1})=\operatorname{Fix}(R)$.
+Consequently,
+\begin{equation}\label{eq:cesaro}
+ \sup_{b\in\mathbb Z}
+ \left\|\frac1L\sum_{k=b}^{b+L-1}R^k v\right\|\longrightarrow0 .
+\end{equation}
+For $v=(\mathrm{Id}-R)w$ the norm is at most $2\|w\|/L$ by cancellation,
+and the general case follows by approximation since the averages have
+operator norm at most one.
+
+Starting from $O_0=U$ and $b_0=0$, recursively choose $k_i\ge0$ with
+\[
+   O_i=O_{i-1}\cap T^{-k_i}U\ne\varnothing,\qquad
+   \langle b_{i-1},R^{k_i}v\rangle\le1,
+   \qquad b_i=b_{i-1}+R^{k_i}v .
+\]
+Indeed $H_T(O_{i-1},U)$ contains arbitrarily long intervals by
+\cref{lem:interval}, and over sufficiently long intervals the average
+inner product has absolute value less than one by \eqref{eq:cesaro}
+with $b_{i-1}$ fixed. Expanding the squared norm gives
+$\|b_L\|^2\le L(\|v\|^2+2)$. Choose $L$ with $\|b_L\|/L<\eta^2/2$.
+Take $r\ge0$ with $T^r x\in O_L$ and write $m_i=r+k_i$. Then
+$T^{m_i}x\in U$ for every $1\le i\le L$, and
+\[
+ \frac1L\sum_{i=1}^L\langle f,R^{m_i-s}f\rangle
+   =\|p\|^2+\langle f,R^{r-s}b_L/L\rangle\ge\eta^2/2.
+\]
+For some $m=m_i$ the pairs $n,n-m+s\in C$ therefore have limiting
+weighted proportion at least $\eta^2/2$ along $N_l$. Discard the finitely
+many $n<m$. For each remaining pair, $n-m\in A$ since $C\subset A+s$,
+and $T^{n-m}(T^m x)\in V$ since $n\in C$. These indices $n-m$ are
+distinct, still in the prefix, and $a_{n-m}\ge a_n$. This gives the claim
+with $z=T^m x$.
+\end{proof}
+
+\begin{proof}[Completion of the proofs of \cref{thm:main} and \cref{thm:weights}]
+Suppose $R_A\oplus T$ is $\mathcal F_a^+$-hypercyclic for the bilateral
+shift of \cref{lem:test} for every $A\in\mathcal F_a^+$. The test for
+$\mathbb N_0$ and projection show that $T$ is $\mathcal F_a^+$-hypercyclic.
+
+Fix one requirement $(A,V)$ of \eqref{eq:her}. Take an
+$\mathcal F_a^+$-hypercyclic pair $(y,x)$ for $R_A\oplus T$. Then
+$B=N_{R_A}(y,V_0)\cap N_T(x,V)$ has positive upper weighted density.
+By \cref{lem:test} some $C=B\cap(A+s)$ has upper weighted density
+$\eta>0$. The vector $x$ has dense orbit. By \cref{lem:corr}, for each
+$L\ge1$ the set
+\[
+    \bigcup_{N\ge L}
+     \{z:d_{a,N}(A\cap N_T(z,V))>\eta^2/4\}
+\]
+is dense. It is open by the finite hit condition. Intersecting over $L$
+and over the given countable list of requirements, with a separate $\eta$
+for each, gives a dense $G_\delta$ of witnesses by the Baire category
+theorem. This proves the upper assertion with the indicated restricted
+tests.
+
+The lower counterexample given by \cref{lem:difference} and \cref{prop:lower}
+passes all the upper tests for every admissible weight sequence $b$,
+so the upper assertion gives the last conclusion of \cref{thm:weights}.
+Taking constant weights and using \cref{prop:inf} and \cref{prop:banach} for the
+remaining families completes both theorems.
+\end{proof}
+
+\section{How many tests are necessary?}
+
+Call a collection of $\mathcal F_a^+$-hypercyclic operators a
+\emph{testing family} if $\mathcal F_a^+$-hypercyclicity of $S\oplus T$
+for every $S$ in the collection forces hereditary
+$\mathcal F_a^+$-hypercyclicity of $T$.
+
+\begin{theorem}\label{thm:size}
+The minimum cardinality of a testing family is $2^{\aleph_0}$. The lower
+bound holds even when $T$ ranges only over the bilateral shifts
+\eqref{eq:shift} on $c_0(\mathbb Z)$.
+\end{theorem}
+
+\begin{proof}
+The upper bound follows from one test of \cref{lem:test} per subset of
+$\mathbb N_0$ of positive upper weighted density. For the lower bound,
+fix fewer than $2^{\aleph_0}$ pairs $(S,y)$ with $y$ an
+$\mathcal F_a^+$-hypercyclic vector for $S$. Include the zero-space pair
+as well. We will obtain a single $T$ failing heredity for which each
+prescribed $y$ admits a dense $G_\delta$ of companions.
+
+Choose $1=M_0<M_1<\cdots$ with
+$W(M_k)\ge(k+1)^2 W(M_{k-1})$. For each infinite binary sequence $r$
+let $I_r$ be the set of codes of its finite nonempty initial words under
+a fixed injection of all such words into $\mathbb N$. Distinct sequences
+give infinite sets with finite intersection. Put
+\[
+    E_r=\{0\}\cup\bigcup_{k\in I_r}[M_{k-1},M_k),\qquad
+    E_r[K]=\{n\ge0:\operatorname{dist}(n,E_r)\le K\}.
+\]
+Then $\overline d_a(E_r)=1$ by considering lengths $M_k$ with $k\in I_r$.
+For distinct $r,s$ and fixed $K,L$, the intersection $E_r[K]\cap E_s[L]$
+has weighted density zero. Indeed, outside a bounded initial interval
+containing all the common blocks and their neighborhoods, this intersection
+lies within $\max(K,L)$ of the endpoints $M_k$. Their gaps tend to infinity
+since $M_k-M_{k-1}\ge W(M_k)-W(M_{k-1})\to\infty$.
+A fixed neighborhood of the endpoints has natural density zero, by spacing
+the late endpoints at least any given distance apart. The prefix
+decomposition then gives weighted density zero as well.
+
+For every $A\in\mathcal F_a^+$ there is at most one $r$ with
+\[
+    \inf_{K\ge1}\overline d_a(A\setminus E_r[K])=0 .
+\]
+Otherwise, for two such sequences choose $K,L$ so that each outside set
+has upper weighted density less than $\overline d_a(A)/3$. These two
+sets and $E_r[K]\cap E_s[L]$ cover $A$, contradicting finite subadditivity.
+
+Apply this exclusion to the return sets of each given $y$ to a countable
+base in its space. The number of exclusions is less than $2^{\aleph_0}$,
+since multiplying an infinite cardinal by $\aleph_0$ does not increase it.
+Choose an unexcluded $r$. On $c_0(\mathbb Z)$ use \eqref{eq:shift} with
+\[
+      g(n)=\max\{h(n),\operatorname{dist}(n,E_r)\}.
+\]
+This function is $1$-Lipschitz and vanishes at zero.
+By \eqref{eq:tail} along the prefixes giving $\overline d_a(E_r)=1$,
+we get $\overline d_a(\{g=0\})\ge1-10/64$. On this zero set
+$(T^n x)_0=x_n\to0$ for every $x$, excluding heredity.
+
+For each prescribed $y$ and basic open $U$, $A=N_S(y,U)$ satisfies
+\eqref{eq:high} because $g>K$ outside $E_r[K]$. By \cref{lem:high} and
+Baire's theorem over basic rectangles, a dense $G_\delta$ of $x$ make
+$(y,x)$ an $\mathcal F_a^+$-hypercyclic vector of the sum.
+This is a separate assertion for each $y$, so no uncountable category
+intersection is needed. Choosing one vector for each operator of a
+proposed smaller testing family proves the lower bound.
+\end{proof}
+
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can the lower density counterexample act on a Hilbert space?
+The estimate in \cref{prop:lower} uses the supremum norm of disjoint
+copies. In a Hilbert space the sum of their squared norms must be controlled.
+\item Does the upper Banach density converse fail on a reflexive Banach
+space? The finite patterns in \eqref{eq:pattern} have unbounded cardinality,
+and their uniform error bound uses the geometry of $c_0$.
+\item Can the upper natural density converse be tested using only partners
+acting on a Hilbert space? The shifts in \cref{lem:test} use the same
+supremum norm estimate for many copies at a time.
+\item Is there one operator that has the direct sum property and fails
+heredity for every lower density in \eqref{eq:weights}? The direct sum
+argument is uniform in the choice of density, but the prescribed set
+and the operator both depend on \eqref{eq:dom}.
+\item For which increasing weights does the upper density converse hold?
+Even if the normalized mass of the last term tends to zero, the
+nonnegative decomposition into prefix indicators used in \eqref{eq:tail}
+is no longer available.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak direct-sums-and-hereditary-\allowbreak hypercyclicity-for-four-\allowbreak families-of-return-times}.\par}
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Question~9.15 of \cite{BGMM} was taken, and directed the work of the agents. Results known before this work are
+those of Bayart, Grivaux, Matheron and Menet, the background work of Menet, and the mildly mixing operator of Li, Liao and Ruan, built from a shift of B\`es, Menet, Peris and Puig, which settles the family of infinite sets, as cited; the results for the three density families, including the weighted extensions and the minimum size of a testing family, the conclusion about prescribed vectors for the explicit shift on $\ell^2(I)$, and their proofs are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the lower density construction and the bilateral variants, checked the upper density arguments and wrote the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, developed the upper density and upper Banach density arguments, established the size bound and checked the lower density construction,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[BGMM]{BGMM} F.~Bayart, S.~Grivaux, \'E.~Matheron and Q.~Menet,
+\emph{Hereditarily frequently hypercyclic operators and disjoint frequent
+hypercyclicity}, Ergodic Theory Dynam. Systems 45 (2025), 3021--3072.
+\url{https://doi.org/10.1017/etds.2025.13}. arXiv:2409.07103v1.
+\bibitem[BG]{BG06} F.~Bayart and S.~Grivaux, \emph{Frequently hypercyclic operators}, Trans. Amer. Math. Soc. 358 (2006), 5083--5117. \url{https://doi.org/10.1090/S0002-9947-06-04019-0}.
+\bibitem[BoGE]{BoGE} A.~Bonilla and K.-G.~Grosse-Erdmann, \emph{Upper frequent hypercyclicity and related notions}, Rev. Mat. Complut. 31 (2018), 673--711. \url{https://doi.org/10.1007/s13163-018-0260-y}.
+\bibitem[BMPP16]{BMPP16} J.~B\`es, Q.~Menet, A.~Peris and Y.~Puig, \emph{Recurrence properties of hypercyclic operators}, Math. Ann. 366 (2016), 545--572. \url{https://doi.org/10.1007/s00208-015-1336-3}.
+\bibitem[EEM]{EEM} R.~Ernst, C.~Esser and Q.~Menet, \emph{$\mathcal U$-frequent hypercyclicity notions and related weighted densities}, Israel J. Math. 241 (2021), 817--848. \url{https://doi.org/10.1007/s11856-021-2115-3}.
+\bibitem[BM]{BMbook} F.~Bayart and \'E.~Matheron, \emph{Dynamics of Linear Operators}, Cambridge Tracts in Mathematics 179,
+Cambridge University Press, 2009. \url{https://doi.org/10.1017/CBO9780511581113}.
+\bibitem[BP]{BP} J.~B\`es and A.~Peris, \emph{Hereditarily hypercyclic operators}, J. Funct. Anal. 167 (1999), 94--112.
+\url{https://doi.org/10.1006/jfan.1999.3437}.
+\bibitem[BMPP]{BMPP} J.~B\`es, Q.~Menet, A.~Peris and Y.~Puig, \emph{Strong transitivity properties for operators}, J. Differential Equations 266 (2019), 1313--1337. \url{https://doi.org/10.1016/j.jde.2018.07.076}.
+\bibitem[Ca]{Ca} R.~Cardeccia, \emph{Disjoint hypercyclicity, Sidon sets and weakly mixing operators}, Ergodic Theory Dynam. Systems 44 (2024), 1315--1329. \url{https://doi.org/10.1017/etds.2023.54}.
+\bibitem[CS]{CS} Y.~Cao and S.~Shao, \emph{Topological mild mixing of all orders along polynomials}, arXiv:2103.10835 (2021).
+\bibitem[GW]{GW} E.~Glasner and B.~Weiss, \emph{On the interplay between measurable and topological dynamics}, in Handbook of
+Dynamical Systems, vol.~1B, Elsevier, 2006, 597--648. \url{https://doi.org/10.1016/S1874-575X(06)80035-4}. arXiv:math/0408328.
+\bibitem[HY]{HY} W.~Huang and X.~Ye, \emph{Topological complexity, return times and weak disjointness}, Ergodic Theory
+Dynam. Systems 24 (2004), 825--846. \url{https://doi.org/10.1017/S0143385703000543}.
+\bibitem[LLR]{LLR} J.~Li, Q.~Liao and Y.~Ruan, \emph{Weak disjointness of hypercyclic operators}, Ergodic Theory Dynam. Systems (2026), 1--32. \url{https://doi.org/10.1017/etds.2026.10346}. arXiv:2512.08519.
+\bibitem[M1]{MenetF} Q.~Menet, \emph{Inverse of frequently hypercyclic operators},
+arXiv:1910.04452, 2019.
+\bibitem[M2]{MenetU} Q.~Menet, \emph{Inverse of $\mathcal U$-frequently hypercyclic
+operators}, arXiv:1904.07485, 2019.
+\bibitem[Sh]{ShUD} Y.~Shmalo, \emph{Upper density along a prescribed set, ergodic measures and mixing in hereditary
+frequent hypercyclicity}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25109064}.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
